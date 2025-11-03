@@ -11,23 +11,30 @@ DAYS_PER_YEAR = 365.0
 
 
 def xnpv(valuesPerDate, rate):
-    '''Calculate the irregular net present value.
+    """Calculate the irregular net present value.
 
     >>> from datetime import date
     >>> valuesPerDate = {date(2019, 12, 31): -100, date(2020, 12, 31): 110}
     >>> xnpv(valuesPerDate, -0.10)
     22.257507852701295
-    '''
-
-    if rate == -1.0:
-        return float('inf')
-
-    t0 = min(valuesPerDate.keys())
-
-    if rate <= -1.0:
-        return sum([-abs(vi) / (-1.0 - rate)**((ti - t0).days / DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
-
-    return sum([vi / (1.0 + rate)**((ti - t0).days / DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
+    """
+    if not valuesPerDate:
+        return 0.0
+    
+    # Find the earliest date to use as the reference point
+    start_date = min(valuesPerDate.keys())
+    
+    # Calculate XNPV
+    xnpv_value = 0.0
+    for date, value in valuesPerDate.items():
+        # Calculate the number of days from start date
+        days_diff = (date - start_date).days
+        # Convert to years
+        years = days_diff / 365.0
+        # Calculate present value and add to total
+        xnpv_value += value / ((1 + rate) ** years)
+    
+    return xnpv_value
 
 
 def xirr(valuesPerDate):
