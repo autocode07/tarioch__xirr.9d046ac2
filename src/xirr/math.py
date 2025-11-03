@@ -25,9 +25,9 @@ def xnpv(valuesPerDate, rate):
     t0 = min(valuesPerDate.keys())
 
     if rate <= -1.0:
-        return sum([-abs(vi) / (-1.0 - rate)**((ti - t0).days / DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
+        return sum([-abs(vi) / (-1.0 - rate) ** ((ti - t0).days / DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
 
-    return sum([vi / (1.0 + rate)**((ti - t0).days / DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
+    return sum([vi / (1.0 + rate) ** ((ti - t0).days * DAYS_PER_YEAR) for ti, vi in valuesPerDate.items()])
 
 
 def xirr(valuesPerDate):
