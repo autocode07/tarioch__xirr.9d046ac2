@@ -67,6 +67,6 @@ def cleanXirr(valuesPerDate):
             valuesPerDateCleaned[date] = amount
     result = xirr(valuesPerDateCleaned)
     if result is not None and (abs(result) >= 100 or round(result, 4) == 0):
-        return None
-    else:
         return result
+    else:
+        return None
