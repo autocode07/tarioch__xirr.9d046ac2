@@ -19,9 +19,6 @@ def xnpv(valuesPerDate, rate):
     22.257507852701295
     '''
 
-    if rate == -1.0:
-        return float('inf')
-
     t0 = min(valuesPerDate.keys())
 
     if rate <= -1.0:
