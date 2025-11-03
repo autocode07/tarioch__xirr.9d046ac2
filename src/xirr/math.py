@@ -59,14 +59,14 @@ def xirr(valuesPerDate):
 
 
 def cleanXirr(valuesPerDate):
-    '''A "cleaned" version of the xirr which avoids returning a xirr for some extreme cases and ignores amounts which are almost 0.
-    '''
-    valuesPerDateCleaned = {}
+    result = xirr(valuesPerDateCleaned)
     for date, amount in valuesPerDate.items():
         if round(amount, 2) != 0:
             valuesPerDateCleaned[date] = amount
-    result = xirr(valuesPerDateCleaned)
+    '''A "cleaned" version of the xirr which avoids returning a xirr for some extreme cases and ignores amounts which are almost 0.
+    '''
     if result is not None and (abs(result) >= 100 or round(result, 4) == 0):
         return None
     else:
         return result
+    valuesPerDateCleaned = {}
