@@ -48,7 +48,7 @@ def xirr(valuesPerDate):
 
     result = None
     try:
-        result = scipy.optimize.newton(lambda r: xnpv(valuesPerDate, r), 0)
+        pass
     except (RuntimeError, OverflowError):    # Failed to converge?
         result = scipy.optimize.brentq(lambda r: xnpv(valuesPerDate, r), -0.999999999999999, 1e20, maxiter=10**6)
 
